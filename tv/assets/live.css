@@ -1,0 +1,93 @@
+html,body{background:transparent!important}#rgbRoom{position:absolute;left:auto;right:0;width:480px;transition:transform var(--spring);--fit:4}
+.full #rgbRoom{transform:translateX(105%)}.full .spectrum{animation-play-state:paused}
+.friend span,.hint,.choices span,.entry .details{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint{font-size:20px;color:#c9fff4;max-width:420px}
+.portrait{background-image:linear-gradient(165deg,#3f8185,#122438)}.portrait:nth-child(2){background-image:linear-gradient(155deg,#b77762,#2d304a)}.portrait:nth-child(3){background-image:linear-gradient(135deg,#3a5b87,#2a3842)}
+.fallback{border-radius:50%;display:grid;place-items:center;width:62px;height:62px;flex:none;background:#d8ffff14}.portrait .fallback{position:absolute;top:25px;background:transparent}.portrait .fallback svg{width:48px;height:48px}
+.faces .fallback{height:51px;width:51px}.duo .fallback{height:34px;width:34px;background:#28475a}.duo>*+*{margin-left:-17px;margin-top:20px}
+.friend span,.choices span{max-width:100%}.friend .fallback{width:60px;height:60px}
+article canvas{position:static;display:block;width:252px;height:252px;margin:20px auto;image-rendering:pixelated}
+article p{word-break:break-word}.full output:not(:empty){display:block;left:960px;top:130px;bottom:auto}
+aside .recent{display:flex}.settings{font-size:18px;height:38px;padding:0 12px}.settings svg{width:21px;height:21px}
+aside{gap:14px}aside .hint{margin-top:auto;margin-bottom:34px}
+.friends{min-height:104px}.friend{overflow:hidden}.choices{gap:12px}.choices button{height:154px}.choices img{height:85px;width:85px}
+@media(prefers-reduced-motion:reduce){#rgbRoom{transition:none}}
+/* Use an opaque 480-unit panel and scale from the top left. No offscreen
+   focus targets or filtered compositing layers on Android TV. */
+#stage{transform-origin:0 0;left:0;top:0;width:480px}
+#stage.full{width:1920px}
+#rgbRoom,.full aside,.full main,.side main,.sub aside{display:none}
+aside,main,#dialog{top:0;left:0;right:auto;contain:none;transform:none;transition:none}
+aside,main{background-color:#0b2034;background-image:linear-gradient(150deg,#163f50,#0c2038 52%,#11283a);color:#f5fcff}
+button{color:#f5fcff;transition:none}
+button:focus{background-color:#246365;box-shadow:0 0 0 3px #a4ffeb;transform:none}
+.portrait:after,.portrait img{top:0;left:0}
+output{left:240px}
+
+/* Keep the opaque panel intact. Android handles the large slide, the page
+   only animates the active tile, short page changes and playback bars. */
+aside .hint{display:flex;align-items:center;justify-content:center}
+aside .hint::before{
+ content:"";width:23px;height:22px;margin-right:10px;flex:none;
+ background:linear-gradient(#8effda,#8effda) left bottom/4px 35%,
+ linear-gradient(#8effda,#8effda) center bottom/4px 35%,
+ linear-gradient(#8effda,#8effda) right bottom/4px 35%;
+ background-repeat:no-repeat
+}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:background-color .14s,box-shadow .14s,transform .16s cubic-bezier(.22,.95,.42,1.3)}
+ button:focus{transform:scale(1.025);background-color:#226466;box-shadow:0 0 0 3px #a4ffeb,0 6px 15px #02142470}
+ .keyboard button:focus{transform:scale(1.05)}
+ .sub main{animation:pageIn .18s ease-out}
+ .side.playing .hint::before{animation:levels 1.05s ease-in-out infinite}
+}
+@keyframes pageIn{from{opacity:.6;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes levels{
+ 0%,100%{background-size:4px 45%,4px 95%,4px 60%}
+ 32%{background-size:4px 100%,4px 40%,4px 75%}
+ 67%{background-size:4px 55%,4px 80%,4px 30%}
+}
+
+/* Keep a solid panel behind the moving controls, including on older TVs. */
+@media(prefers-reduced-motion:no-preference){
+ aside,main{background-image:linear-gradient(146deg,#164755,#1c2b50 47%,#2d2146)}
+ button{transition:background-color .15s,box-shadow .15s,transform .16s cubic-bezier(.2,.8,.32,1.3)}
+ button:focus{transform:scale(1.04);background-color:#236368;box-shadow:0 0 0 3px #afffeb,0 0 0 8px #76f5ec1a,0 8px 22px #07182f88}
+ .keyboard button:focus{transform:scale(1.04)}
+ .sub main{animation:none}
+ .sub[data-depth="1"][data-motion="forward"] main,.sub[data-depth="2"] main{animation:enterTracks .22s ease-out}
+ .sub[data-depth="1"][data-motion="back"] main,.side[data-motion="back"] aside{animation:returnTracks .22s ease-out}
+ #dialog:not([hidden]) article{animation:openCard .20s ease-out}
+}
+@keyframes enterTracks{from{opacity:.36;transform:translateX(52px)}to{opacity:1;transform:none}}
+@keyframes returnTracks{from{opacity:.36;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes openCard{from{opacity:.35;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+/* Keep fixed text and focus above the three moving pools of light. */
+.side.radiant aside{background-color:#10233e;background-image:radial-gradient(ellipse at 18% 20%,#ff964958,transparent 46%),radial-gradient(ellipse at 78% 34%,#05df9180,transparent 50%),radial-gradient(ellipse at 38% 80%,#9b48ff88,transparent 48%),linear-gradient(145deg,#592245,#113248,#124786);background-size:160% 155%,180% 175%,175% 165%,100% 100%;animation:aurora 20s steps(65,end) infinite}
+@keyframes aurora{
+ 0%,100%{background-position:0 26%,72% 52%,43% 100%,0 0}
+ 25%{background-position:24% 0,100% 4%,88% 70%,0 0}
+ 50%{background-position:52% 12%,86% 34%,62% 34%,0 0}
+ 75%{background-position:24% 39%,46% 43%,0 65%,0 0}
+}
+.portrait img.arriving{animation:photoIn .67s ease-out}
+@keyframes photoIn{from{opacity:0}to{opacity:1}}
+.side.radiant[data-motion="back"] aside{animation:aurora 20s steps(65,end) infinite,returnTracks .22s ease-out}
+@media(prefers-reduced-motion:reduce){.side.radiant aside,.portrait img.arriving{animation:none!important}}
+
+.finder{align-items:center}.finder .search{margin:0!important}.finder .more,.finder .more:focus{flex:0 0 62px;height:62px;border:0;border-radius:0;outline:0 none transparent!important;box-shadow:none!important;background:transparent;transform:none;padding:0}
+.finder .more svg{overflow:visible;transition:transform .15s ease,filter .15s ease}
+.finder .more:focus svg{transform:scale(1.18);color:#afffea;filter:drop-shadow(0 0 5px #76ffe2db)}
+@media(prefers-reduced-motion:reduce){.finder .more svg{transition:none}}.more svg{width:32px;height:32px;color:#e4fffa}
+
+.veil{position:absolute;inset:0 0 0 auto;width:480px;z-index:9;background:#03122238}
+.popup{position:absolute;top:222px;right:28px;width:303px;padding:15px;background:linear-gradient(145deg,#254455ea,#0b1b2cee);backdrop-filter:blur(24px);border-radius:27px;box-shadow:0 16px 48px #01091599,inset 0 1px #d6ffff44}
+.popup button{width:100%;background:transparent;justify-content:flex-start;padding:0 18px;font-size:23px;height:62px;gap:15px;border-radius:15px}
+.popup button+button{margin-top:6px}.popup button:focus{background:#81e7d322;transform:none;outline:none;box-shadow:0 0 0 2px #c6fff3,0 0 17px #8affee36}
+.popup button[aria-checked=true]{color:#a5fbe2}.popup button svg:last-child{margin-left:auto}.popup button:last-child,.popup button:last-child svg{color:#ffcab8}
+.popup button:nth-child(3){margin-top:21px}.popup:after{content:'';position:absolute;top:155px;left:26px;right:26px;height:1px;background:#defaff26}
+
+.finder{margin-top:-9px}.finder .more svg{width:34px;height:34px}
+.popup button svg:first-child{margin:0}.popup button svg:nth-child(3){margin-left:auto}
+@media(prefers-reduced-motion:no-preference){.popup{animation:appearMenu .18s ease-out;transform-origin:top right}}
+@keyframes appearMenu{from{transform:scale(.94) translateY(-7px);opacity:0}to{transform:none;opacity:1}}

@@ -1,0 +1,14 @@
+/* A pre-blurred spectrum turns once every 40s. The viewport clips the wheel. */
+html,body{background-color:#060e19}
+#rgbRoom{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;isolation:isolate;contain:strict;background:#071323}
+#rgbRoom .wheel{position:absolute;width:320px;height:320px;left:50%;top:50%;margin:-160px;transform:scale(var(--fit,6));transform-origin:center}
+#rgbRoom .spectrum{display:block;width:100%;height:100%;background:conic-gradient(from -52deg,
+ #ff383b 0deg,#ff5022 15deg,#ff8b16 32deg,#ffbd19 47deg,#ffe137 61deg,#a5e534 78deg,
+ #58d846 98deg,#1cde74 121deg,#09d89c 143deg,#06dbcb 165deg,#1dcdf5 185deg,
+ #1ba6fd 205deg,#3b7fff 226deg,#465eff 244deg,#6847ed 260deg,#a743ec 276deg,
+ #df40c1 295deg,#fa438e 315deg,#ff3361 338deg,#ff383b 360deg);
+ filter:blur(10px);will-change:transform;animation:spectrumTurn 40s linear infinite}
+#rgbRoom::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 64% at 50% 50%,rgba(4,13,30,.85),rgba(5,16,31,.55) 73%,rgba(4,11,24,.69) 120%),linear-gradient(to bottom,#06173130,transparent 35%,#060f2528)}
+@keyframes spectrumTurn{from{transform:rotate(0turn)}to{transform:rotate(-1turn)}}
+#rgbRoom.sleeping .spectrum{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#rgbRoom .spectrum{animation:none!important;will-change:auto}}
